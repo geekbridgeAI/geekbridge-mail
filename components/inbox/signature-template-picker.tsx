@@ -27,10 +27,10 @@ export function SignatureTemplatePicker({
 }) {
   const [title, setTitle] = useState("");
   const [phone, setPhone] = useState("");
-  const [website, setWebsite] = useState("dabb.co");
+  const [website, setWebsite] = useState("geekbridge.co");
 
   // Hosted on this site so email clients can load it (they block embedded images).
-  const iconUrl = typeof window === "undefined" ? "" : `${window.location.origin}/brand/dabb-icon.png`;
+  const iconUrl = typeof window === "undefined" ? "" : `${window.location.origin}/brand/geekbridge-icon.png`;
   const fields = { name, title, email, phone, website, iconUrl };
 
   function apply(html: string) {

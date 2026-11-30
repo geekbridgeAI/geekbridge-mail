@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Dabb Mail",
-    template: "%s · Dabb Mail",
+    default: "GeekBridge Mail",
+    template: "%s · GeekBridge Mail",
   },
-  description: "DABB team mailbox",
+  description: "GeekBridge team mailbox",
   // Absolute base for the link-preview image URLs (app/opengraph-image.png).
   metadataBase: new URL(
     process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -26,14 +26,14 @@ export const metadata: Metadata = {
   ),
   openGraph: {
     type: "website",
-    siteName: "Dabb Mail",
-    title: "Dabb Mail",
-    description: "DABB team mailbox",
+    siteName: "GeekBridge Mail",
+    title: "GeekBridge Mail",
+    description: "GeekBridge team mailbox",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dabb Mail",
-    description: "DABB team mailbox",
+    title: "GeekBridge Mail",
+    description: "GeekBridge team mailbox",
   },
 };
 

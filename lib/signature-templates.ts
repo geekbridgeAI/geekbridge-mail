@@ -7,7 +7,7 @@ export type SignatureFields = {
   email: string;
   phone: string;
   website: string;
-  /** Absolute URL of the hosted DABB icon (public/brand/dabb-icon.png). */
+  /** Absolute URL of the hosted GeekBridge icon (public/brand/geekbridge-icon.png). */
   iconUrl: string;
 };
 
@@ -20,9 +20,9 @@ export type SignatureTemplate = {
 const FONT = "Arial,Helvetica,sans-serif";
 const NAVY = "#0B1A2B";
 const MUTED = "#64738A";
-// Darker teal so links stay readable on white (brand teal is too light for text).
-const LINK = "#00745B";
-const ACCENT = "#00D1A3";
+// Darker blue so links stay readable on white (brand blue is too light for text).
+const LINK = "#275D8C";
+const ACCENT = "#458FCB";
 
 export function escapeHtml(value: string): string {
   return value
@@ -56,7 +56,7 @@ function prepare(fields: SignatureFields) {
     name,
     title,
     icon: (size: number) =>
-      `<img src="${escapeHtml(fields.iconUrl)}" width="${size}" height="${size}" alt="DABB" style="display:block;border:0;width:${size}px;height:${size}px;border-radius:${Math.round(size / 5)}px;">`,
+      `<img src="${escapeHtml(fields.iconUrl)}" width="${size}" height="${size}" alt="GeekBridge" style="display:block;border:0;width:${size}px;height:${size}px;border-radius:${Math.round(size / 5)}px;">`,
     emailLink: email ? link(`mailto:${email}`, email) : "",
     phoneLink: phone ? link(`tel:${phone.replace(/[^\d+]/g, "")}`, phone) : "",
     websiteLink: website ? link(websiteHref(website), websiteLabel(website)) : "",
@@ -96,7 +96,7 @@ export const SIGNATURE_TEMPLATES: SignatureTemplate[] = [
     <td style="padding-top:6px;">
       <table cellpadding="0" cellspacing="0" border="0"><tr>
         <td style="vertical-align:middle;padding-right:6px;">${f.icon(18)}</td>
-        <td style="vertical-align:middle;font-family:${FONT};font-size:13px;color:${NAVY};">${joinDots([`<strong>DABB</strong>`, f.websiteLink, f.phoneLink])}</td>
+        <td style="vertical-align:middle;font-family:${FONT};font-size:13px;color:${NAVY};">${joinDots([`<strong>GeekBridge</strong>`, f.websiteLink, f.phoneLink])}</td>
       </tr></table>
     </td>
   </tr>

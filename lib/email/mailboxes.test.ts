@@ -3,39 +3,39 @@ import test from "node:test";
 import { bareAddress, computeMailboxes } from "./mailboxes";
 
 test("bareAddress strips display names and lowercases", () => {
-  assert.equal(bareAddress('"Zeeshan B" <Zeeshan@DABB.co>'), "zeeshan@dabb.co");
-  assert.equal(bareAddress("  sales@dabb.co "), "sales@dabb.co");
+  assert.equal(bareAddress('"Zeeshan B" <Zeeshan@GeekBridge.co>'), "zeeshan@geekbridge.co");
+  assert.equal(bareAddress("  sales@geekbridge.co "), "sales@geekbridge.co");
 });
 
 test("inbound mail belongs to every recipient, not the sender", () => {
   const mailboxes = computeMailboxes({
     direction: "inbound",
     from: "client@example.com",
-    to: JSON.stringify(["Zeeshan <zeeshan@dabb.co>"]),
-    cc: JSON.stringify(["sales@dabb.co", "zeeshan@dabb.co"]),
+    to: JSON.stringify(["Zeeshan <zeeshan@geekbridge.co>"]),
+    cc: JSON.stringify(["sales@geekbridge.co", "zeeshan@geekbridge.co"]),
     bcc: "[]",
   });
-  assert.equal(mailboxes, " zeeshan@dabb.co sales@dabb.co ");
+  assert.equal(mailboxes, " zeeshan@geekbridge.co sales@geekbridge.co ");
 });
 
 test("outbound mail belongs only to the sender", () => {
   const mailboxes = computeMailboxes({
     direction: "outbound",
-    from: "Zeeshan <zeeshan@dabb.co>",
-    to: JSON.stringify(["sales@dabb.co"]),
+    from: "Zeeshan <zeeshan@geekbridge.co>",
+    to: JSON.stringify(["sales@geekbridge.co"]),
     cc: "[]",
     bcc: "[]",
   });
-  assert.equal(mailboxes, " zeeshan@dabb.co ");
+  assert.equal(mailboxes, " zeeshan@geekbridge.co ");
 });
 
 test("mailbox tokens can't partially match another address", () => {
   const mailboxes = computeMailboxes({
     direction: "inbound",
     from: "x@example.com",
-    to: JSON.stringify(["mzeeshan@dabb.co"]),
+    to: JSON.stringify(["mzeeshan@geekbridge.co"]),
     cc: "[]",
     bcc: "[]",
   });
-  assert.equal(mailboxes.includes(" zeeshan@dabb.co "), false);
+  assert.equal(mailboxes.includes(" zeeshan@geekbridge.co "), false);
 });

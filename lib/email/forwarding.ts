@@ -79,7 +79,7 @@ export async function requestForwardingCode(account: Account, input: string, now
   const { error } = await getResend().emails.send({
     from,
     to: address,
-    subject: "Your Dabb Mail forwarding code",
+    subject: "Your GeekBridge Mail forwarding code",
     html: `<div style="font-family:Arial,Helvetica,sans-serif;color:#0B1A2B;font-size:14px;line-height:1.6;">
   <p>Someone asked to forward mail from <strong>${escapeHtml(account.email)}</strong> to this address.</p>
   <p>Your confirmation code is:</p>
@@ -205,7 +205,7 @@ export async function forwardNewEmail(emailId: string, now = new Date()): Promis
     const attachments = await originalAttachments(email, undefined);
     const sender = parseSender(email.from);
     // Display name only; mail must come from our own domain (SPF/DMARC).
-    const fromName = `${senderLabel(email.from).replace(/["<>\\]/g, "")} via Dabb`;
+    const fromName = `${senderLabel(email.from).replace(/["<>\\]/g, "")} via GeekBridge`;
     const banner = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#64738A;border-bottom:1px solid #E5EAF0;padding:0 0 8px;margin:0 0 12px;">Forwarded from ${escapeHtml(owners.join(", "))} &middot; Originally from ${escapeHtml(email.from)}</div>`;
 
     for (const account of targets) {
