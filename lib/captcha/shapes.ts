@@ -34,7 +34,7 @@ export const SHAPES: Record<string, Point[]> = {
 
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
-// DABB-friendly colours with enough contrast against the light tile background.
+// Brand-friendly colours with enough contrast against the light tile background.
 const COLORS = ["#008f73", "#2f6fde", "#7c5cd6", "#c43d62", "#b5651d", "#0b7fa3", "#3d8b46"];
 
 /** Render one shape as an SVG string with a random rotation, scale, colour and jitter. */

@@ -82,7 +82,7 @@ export const auditLog = sqliteTable(
     id: text("id").primaryKey(),
     createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
     action: text("action").notNull().$type<AuditAction>(),
-    /** The account affected, e.g. "zeeshan@dabb.co". */
+    /** The account affected, e.g. "zeeshan@geekbridge.co". */
     target: text("target"),
     ip: text("ip"),
     userAgent: text("user_agent"),

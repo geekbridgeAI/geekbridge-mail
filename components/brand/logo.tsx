@@ -1,17 +1,22 @@
 import Image from "next/image";
 
-// The source artwork is white on transparent; `.brand-logo` flips it to the
-// dark version in light mode (see globals.css).
+// Full-colour mark plus wordmark. Pass a height (sizes the mark) and a text
+// size (sizes the wordmark) through className.
 export function Logo({ className, priority }: { className?: string; priority?: boolean }) {
   return (
-    <Image
-      src="/dabb-logo.webp"
-      alt="DABB"
-      width={500}
-      height={167}
-      priority={priority}
-      unoptimized
-      className={`brand-logo w-auto ${className ?? ""}`}
-    />
+    <span className={`flex items-center gap-2 ${className ?? ""}`}>
+      <Image
+        src="/brand/geekbridge-icon.png"
+        alt=""
+        width={96}
+        height={96}
+        priority={priority}
+        unoptimized
+        className="h-full w-auto"
+      />
+      <span className="whitespace-nowrap font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+        GeekBridge <span className="text-blue-800 dark:text-blue-400">Mail</span>
+      </span>
+    </span>
   );
 }

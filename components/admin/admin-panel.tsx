@@ -140,7 +140,7 @@ export function AdminPanel() {
     <div className="flex min-h-dvh flex-1 flex-col">
       <header className="flex shrink-0 items-center justify-between border-b border-zinc-200 bg-white px-3 py-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] sm:px-4 dark:border-zinc-800 dark:bg-zinc-950">
         <div className="flex items-center gap-3">
-          <Logo className="h-9" priority />
+          <Logo className="h-9 text-lg" priority />
           <span className="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-800 dark:bg-blue-700/20 dark:text-blue-400">
             Admin
           </span>

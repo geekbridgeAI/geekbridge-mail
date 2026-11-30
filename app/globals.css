@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /*
-  DABB brand palette — deep navy / midnight surfaces, cool grays, teal accent.
-  Remaps zinc → navy-slate and blue → teal so existing utilities inherit the brand.
-    Deep Navy #0B1A2B · Midnight #07121E · Teal Accent #00D1A3
-    Cool Gray #E5EAF0 · Pure White #FFFFFF
+  GeekBridge brand palette — deep navy / midnight surfaces, cool grays, logo-blue accent.
+  Remaps zinc → navy-slate and blue → GeekBridge blue so existing utilities inherit the brand.
+    Deep Navy #0B1A2B · Midnight #07121E · GeekBridge Blue #458FCB
+    Logo Orange #E16924 · Logo Purple #3C005A · Cool Gray #E5EAF0
 */
 :root {
   --background: #f5f7fa;
@@ -12,10 +12,10 @@
   --surface: #ffffff;
   --surface-elevated: #ffffff;
   --border-subtle: #e5eaf0;
-  --accent: #00d1a3;
-  --accent-soft: rgba(0, 209, 163, 0.14);
-  --accent-text: #00745b;
-  --glow: rgba(0, 209, 163, 0.05);
+  --accent: #458fcb;
+  --accent-soft: rgba(69, 143, 203, 0.14);
+  --accent-text: #275d8c;
+  --glow: rgba(69, 143, 203, 0.06);
 
   /* Motion tokens */
   --motion-fast: 100ms;
@@ -46,18 +46,18 @@
   --color-zinc-900: #0b1a2b;
   --color-zinc-950: #07121e;
 
-  /* Teal accent: replaces blue. 500/600 are the brand teal; 800 is for text on light */
-  --color-blue-50: #e6fbf5;
-  --color-blue-100: #c2f5e7;
-  --color-blue-200: #8aebd3;
-  --color-blue-300: #4de2bd;
-  --color-blue-400: #1fd9af;
-  --color-blue-500: #00d1a3;
-  --color-blue-600: #00d1a3;
-  --color-blue-700: #00b890;
-  --color-blue-800: #00745b;
-  --color-blue-900: #00594a;
-  --color-blue-950: #003329;
+  /* GeekBridge blue accent. 500/600 are the brand blue; 800 is for text on light */
+  --color-blue-50: #edf5fb;
+  --color-blue-100: #d3e6f4;
+  --color-blue-200: #a9cdea;
+  --color-blue-300: #7cb3de;
+  --color-blue-400: #5fa1d5;
+  --color-blue-500: #458fcb;
+  --color-blue-600: #458fcb;
+  --color-blue-700: #3a80bc;
+  --color-blue-800: #275d8c;
+  --color-blue-900: #1d466b;
+  --color-blue-950: #122c45;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -67,9 +67,9 @@
     --surface: #0b1a2b;
     --surface-elevated: #1a2a3e;
     --border-subtle: #1a2a3e;
-    --accent: #00d1a3;
-    --accent-soft: rgba(0, 209, 163, 0.18);
-    --accent-text: #1fd9af;
+    --accent: #458fcb;
+    --accent-soft: rgba(69, 143, 203, 0.2);
+    --accent-text: #7cb3de;
     --glow: rgba(30, 90, 160, 0.18);
     color-scheme: dark;
   }
@@ -81,17 +81,6 @@ body {
     var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
-}
-
-/* Logo artwork is white; invert it for light surfaces while keeping the teal hue */
-.brand-logo {
-  filter: invert(1) hue-rotate(180deg);
-}
-
-@media (prefers-color-scheme: dark) {
-  .brand-logo {
-    filter: none;
-  }
 }
 
 ::selection {
