@@ -1,15 +1,15 @@
 import Image from "next/image";
 
-// Full-colour mark plus wordmark. Pass a height (sizes the mark) and a text
-// size (sizes the wordmark) through className.
+// Envelope mark (matches the browser-tab icon) plus wordmark. Pass a height
+// (sizes the mark) and a text size (sizes the wordmark) through className.
 export function Logo({ className, priority }: { className?: string; priority?: boolean }) {
   return (
     <span className={`flex items-center gap-2 ${className ?? ""}`}>
       <Image
-        src="/brand/geekbridge-icon.png"
+        src="/brand/mail-icon.svg"
         alt=""
-        width={96}
-        height={96}
+        width={64}
+        height={64}
         priority={priority}
         unoptimized
         className="h-full w-auto"
